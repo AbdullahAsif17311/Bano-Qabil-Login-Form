@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    .circle:nth-child(1) {
+      width: 250px; height: 250px;
+      background: #6366f1;
+      top: 15%; left: 10%;
+    }
+    .circle:nth-child(2) {
+      width: 300px; height: 300px;
+      background: #a855f7;
+      bottom: 15%; right: 15%;
+      animation-delay: 2s;
+    }
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-40px); }
+    }
+
+    .card {
+      animation: fadeUp 1s ease-in-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="relative overflow-hidden bg-gradient-to-br from-indigo-500 to-purple-700 flex items-center justify-center min-h-screen">
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <div class="card bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl w-full max-w-md p-8 text-white">
+    <h1 class="text-4xl font-bold text-center mb-6">Welcome Back</h1>
+
+    <form id="signinForm" class="flex flex-col gap-4">
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1">Email *</label>
+        <input type="email" id="email" class="w-full bg-white/20 border-none rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-400 outline-none placeholder-white" placeholder="example@gmail.com" required>
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-semibold mb-1">Password *</label>
+        <input type="password" id="password" class="w-full bg-white/20 border-none rounded-lg px-3 py-2 focus:ring-2 focus:ring-indigo-400 outline-none placeholder-white" placeholder="Your password" required>
+      </div>
+
+      <button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white py-2 rounded-lg font-semibold hover:scale-105 transition-transform duration-300">
+        Sign In
+      </button>
+    </form>
+
+    <p id="message" class="text-center text-sm mt-4 font-medium"></p>
+
+    <p class="text-center text-sm mt-4">
+      Don’t have an account?
+      <a href="../index.html" class="text-pink-300 font-semibold hover:underline">Sign Up</a>
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
